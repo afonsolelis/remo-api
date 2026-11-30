@@ -65,6 +65,16 @@ def uuid_atual(pagina: str, reserva: str) -> str:
     return reserva
 
 
+def edicao_sem_tabela(erro: Exception) -> bool:
+    """O ge respondeu 404: a edição que a página aponta ainda não tem tabela publicada."""
+    return isinstance(erro, requests.HTTPError) and getattr(erro.response, "status_code", None) == 404
+
+
+def jogos_pendentes(conn, liga: str) -> int:
+    """Jogos da liga gravados no banco que ainda não terminaram."""
+    return conn.execute("select count(*) from remo_partidas where liga = %s and not encerrada", (liga,)).fetchone()[0]
+
+
 def zonas(faixas: list, linhas: list) -> list[dict]:
     """Faixas da tabela (acesso, Libertadores, rebaixamento...) como intervalos de posição."""
     nomes = {f["cor"]: f["nome"] for f in faixas or []}
@@ -275,6 +285,9 @@ def main() -> None:
                     primeira = d["fases"][0]["nome"]
                     d["partidas"] = [p for p in d["partidas"] if p[8] == primeira]
             except Exception as e:  # mantém o último dado gravado dessa liga
+                if edicao_sem_tabela(e) and pagina not in usou_reserva and not jogos_pendentes(conn, liga):
+                    print(f"{nome}: edição nova ainda sem tabela no ge, mantendo dados anteriores")
+                    continue
                 print(f"{nome}: falhou ({e})")
                 falhas.append(f"{nome}: {e}")
                 continue

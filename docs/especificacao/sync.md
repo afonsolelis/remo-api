@@ -20,6 +20,7 @@ código; as mudanças estão marcadas como **novo**.
 
 1. Busca todas as fases da edição (`fetch_liga`).
 2. Se a busca levanta exceção: registra "falhou" e **não** toca no banco dessa liga.
+   Se a exceção é um 404 de edição nova ainda sem tabela (ver Saída), registra isso no lugar.
 3. Se não há partidas: registra "sem jogos" e **não** toca no banco dessa liga.
 4. Senão, numa única transação: faz upsert de `remo_ligas` com `atualizado_em = now()`,
    apaga e regrava `remo_clubes` e `remo_partidas` da liga.
@@ -41,6 +42,11 @@ Cada partida grava também, por `local_do_jogo(jogo)`:
   edição atual de alguma liga não foi achada na página e o UUID reserva foi
   usado (risco R1 do ATAM). Isso acontece depois de processar todas as outras.
   A mensagem final lista as ligas afetadas e o motivo.
+- Edição nova ainda sem tabela não conta como falha: o ge respondeu 404 para o
+  UUID lido da página (não o reserva) e o banco não tem jogo pendente dessa
+  liga. É a virada de temporada: a edição gravada terminou e a próxima ainda
+  não foi publicada. O dado anterior fica. Com jogo pendente no banco, o 404
+  segue sendo falha.
 - "Sem jogos" não conta como falha: acontece no começo de uma edição nova,
   antes de os confrontos terem os dois clubes definidos.
 - O GitHub Actions marca a execução como falha e envia o e-mail padrão ao

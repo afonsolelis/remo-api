@@ -17,8 +17,9 @@ spec.loader.exec_module(sync)
 class Conexao:
     """Imita o psycopg o bastante para registrar o que cada liga gravou."""
 
-    def __init__(self):
+    def __init__(self, pendentes=0):
         self.sql = []
+        self.pendentes = pendentes  # jogos não encerrados já gravados, por liga
 
     def __enter__(self):
         return self
@@ -28,6 +29,10 @@ class Conexao:
 
     def execute(self, sql, params=None):
         self.sql.append((sql, params))
+        return self
+
+    def fetchone(self):
+        return (self.pendentes,)
 
     def commit(self):
         pass
@@ -62,9 +67,9 @@ LIGAS_TESTE = {
 }
 
 
-def rodar(buscar, pagina_ge=None, noticias=lambda conn: [], argv=("sync_supabase.py",)):
+def rodar(buscar, pagina_ge=None, noticias=lambda conn: [], argv=("sync_supabase.py",), pendentes=0):
     """Roda o main com banco e ge falsos. Sem pagina_ge, a edição atual é sempre a reserva."""
-    conn = Conexao()
+    conn = Conexao(pendentes)
     if pagina_ge is None:
         edicao = mock.patch.object(sync, "uuid_atual", side_effect=lambda pagina, reserva: reserva)
     else:
@@ -132,6 +137,26 @@ class TestAvisarFalha(unittest.TestCase):
             return d
         _, codigo = rodar(vazia)
         self.assertIn(codigo, (0, None))
+
+    def sem_tabela_na_primeira(self, uuid):
+        if uuid.endswith("1"):
+            resposta = requests.Response()
+            resposta.status_code = 404
+            raise requests.HTTPError("404 Client Error: NOT FOUND", response=resposta)
+        return liga_com_jogos()
+
+    def test_edicao_nova_sem_tabela_nao_e_falha(self):
+        # Virada de temporada: a página já aponta a edição nova, o ge ainda não publicou a tabela
+        # e a edição gravada já terminou. O dado anterior fica e ninguém é avisado.
+        conn, codigo = rodar(self.sem_tabela_na_primeira)
+        self.assertEqual(conn.ligas_gravadas(), ["boa"])
+        self.assertNotIn("quebra", conn.ligas_apagadas())
+        self.assertIn(codigo, (0, None))
+
+    def test_tabela_sumida_com_jogos_pendentes_e_falha(self):
+        conn, codigo = rodar(self.sem_tabela_na_primeira, pendentes=3)
+        self.assertEqual(conn.ligas_gravadas(), ["boa"])
+        self.assertNotIn(codigo, (0, None))
 
 
 class Resposta:

@@ -8,8 +8,11 @@ const SIMULACOES = 10000;
 const LIGAS = [
   ["serie_a", "Série A"],
   ["serie_b", "Série B"],
+  ["serie_c", "Série C"],
+  ["serie_d", "Série D"],
   ["parazao", "Parazão"],
   ["copa_verde", "Copa Verde"],
+  ["libertadores", "Libertadores"],
 ];
 
 // Cores das faixas do ge, trocadas por tons mais legíveis.

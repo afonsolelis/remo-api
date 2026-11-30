@@ -3,7 +3,7 @@
   "kind": "Requirement",
   "type": "functional",
   "level": "system",
-  "statement": "O sistema coleta todos os dias as tabelas, os jogos e os resultados de cada campeonato acompanhado (Série A, Série B, Parazão e Copa Verde), em todas as fases publicadas.",
+  "statement": "O sistema coleta todos os dias as tabelas, os jogos e os resultados de cada campeonato acompanhado (Série A, Série B, Série C, Série D, Parazão, Copa Verde e Libertadores), em todas as fases publicadas.",
   "traces_to": [
     "IDF-A2",
     "BP-atualizar-dados",

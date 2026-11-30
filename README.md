@@ -5,7 +5,7 @@ Site estático (GitHub Pages) que acompanha os campeonatos do **Clube do Remo**
 
 - **Série A e Série B** — classificação, pontos por rodada, próximos jogos e
   uma simulação Monte Carlo do resto do campeonato, rodada no navegador.
-- **Parazão e Copa Verde** — campanha do time, jogos com placar e pênaltis,
+- **Série C, Série D, Parazão, Copa Verde e Libertadores** — campanha do time, jogos com placar e pênaltis,
   tabelas dos grupos, chaves do mata-mata e campeão.
 
 Site: https://afonsolelis.github.io/remo-api/

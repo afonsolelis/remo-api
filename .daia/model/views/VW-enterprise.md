@@ -36,7 +36,7 @@ de audiência ou de desempenho.
 | A4 Estimar as chances de classificação final | sistema |
 | A5 Interpretar a situação e as chances do time | manual (torcedor) |
 
-Campeonatos dentro do escopo hoje: Série A, Série B, Parazão e Copa Verde.
+Campeonatos dentro do escopo hoje: Série A, Série B, Série C, Série D, Parazão, Copa Verde e Libertadores.
 
 Fora do escopo (confirmado pelo mantenedor na assinatura da SP1): jogos ao vivo,
 notícias, escalações e estatísticas de jogadores, contas de usuário,

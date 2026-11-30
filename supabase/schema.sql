@@ -5,7 +5,7 @@
 drop table if exists remo_atualizacao;  -- substituída por remo_ligas
 
 create table if not exists remo_ligas (
-  liga           text primary key,            -- 'serie_a', 'serie_b'
+  liga           text primary key,            -- 'serie_a', 'serie_c', 'libertadores'...
   nome           text not null,
   zonas          jsonb not null default '[]', -- [{nome, cor, posicoes: [1, 2, ...]}]
   rodada_atual   integer,

@@ -13,7 +13,7 @@ erDiagram
   CLUBE ||--o{ PARTIDA : "mandante"
   CLUBE ||--o{ PARTIDA : "visitante"
   LIGA {
-    text liga PK "serie_a, serie_b, parazao, copa_verde"
+    text liga PK "serie_a, serie_b, serie_c, serie_d, parazao, copa_verde, libertadores"
     text nome
     text tipo "pontos | copa"
     jsonb zonas "faixas do regulamento: nome, cor, posicoes"

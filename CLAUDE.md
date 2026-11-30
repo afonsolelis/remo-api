@@ -5,7 +5,7 @@ Guia para o Claude Code neste repositório.
 ## Visão geral
 
 **Remo nos Campeonatos** é um site estático no GitHub Pages (raiz da branch `main`) que acompanha os campeonatos do
-Remo (Séries A e B, Parazão, Copa Verde; Remo como time padrão). Os dados vêm da API de tabelas do ge
+Remo (Séries A, B, C e D, Parazão, Copa Verde, Libertadores; Remo como time padrão). Os dados vêm da API de tabelas do ge
 (`https://api.globoesporte.globo.com/tabela`) e ficam num Postgres próprio na Hostinger (banco `remo`, tabelas
 `remo_ligas`, `remo_clubes`, `remo_partidas`, `remo_noticias`), lido pelo site via PostgREST em
 `https://remo-api.afonsolelis.tech`. A infraestrutura (compose do Coolify) fica no repositório `hostinger`; guia em

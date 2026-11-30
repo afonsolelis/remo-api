@@ -21,15 +21,19 @@ SCHEMA = Path(__file__).resolve().parent.parent / "supabase" / "schema.sql"
 BRASILIA = timezone(timedelta(hours=-3))
 MATCH_DURATION = timedelta(hours=2)
 
-# "pontos": o site simula a tabela da primeira fase; "copa": mostra fases e chaves.
+# "pontos": o site simula a tabela da primeira fase; "copa": mostra fases e chaves
+# (as Séries C e D têm várias fases, por isso entram como "copa").
 # O UUID da tabela muda a cada temporada, então é lido a cada execução da página do
 # campeonato no ge (atributo data-bs-resource-id). O UUID fixo é só o reserva, caso
 # a página mude de formato.
 LIGAS = {
     "serie_a": ("Série A", "pontos", "futebol/brasileirao-serie-a", "d1a37fa4-e948-43a6-ba53-ab24ab3a45b1"),
     "serie_b": ("Série B", "pontos", "futebol/brasileirao-serie-b", "009b5a68-dd09-46b8-95b3-293a2d494366"),
+    "serie_c": ("Série C", "copa", "futebol/brasileirao-serie-c", "1339e172-bd81-4490-af97-27ff29b9c3df"),
+    "serie_d": ("Série D", "copa", "futebol/brasileirao-serie-d", "5b2a5692-2d5c-47e8-8b24-be84447b62fd"),
     "parazao": ("Parazão", "copa", "pa/futebol/campeonato-paraense", "28da6ccd-6407-4602-9ceb-8cc33e05165d"),
     "copa_verde": ("Copa Verde", "copa", "futebol/copa-verde", "0b037b4f-c04d-4cdc-8461-4ecdec0ba1e0"),
+    "libertadores": ("Libertadores", "copa", "futebol/libertadores", "83ad0ca5-f84e-4906-9242-a40d6585ebca"),
 }
 
 NOTICIAS_POR_CLUBE = 10

@@ -138,7 +138,7 @@ aproveitamento no período.
   não contam. `estado`: `falha` se a última execução concluída não deu certo; `atrasado` se o
   último sucesso tem mais de `limiteHoras`; `sem-dados` sem execução concluída; senão `ok`.
 
-A aba Operação lê as execuções de `dados.yml` (limite de 36 h) e `noticias.yml` (12 h) direto da
+A aba Operação lê as execuções de `dados.yml` (limite de 36 h) e `noticias.yml` (30 h) direto da
 API pública do GitHub, sem chave, para funcionar mesmo com o banco fora; mostra também quando
 cada campeonato foi gravado no banco. A aba ganha ⚠️ quando algum workflow está em `falha` ou
 `atrasado`. Se o banco não responde, a página abre só com a aba Operação.

@@ -31,7 +31,7 @@ const OPERACAO = "operacao";
 const REPO = "afonsolelis/remo-api";
 const WORKFLOWS = [
   ["dados.yml", "Tabelas e jogos", "todo dia às 00:00 (Belém)", 36],
-  ["noticias.yml", "Notícias", "a cada 2 horas", 12],
+  ["noticias.yml", "Notícias", "a cada 2 horas", 30],
 ];
 let operacao = null;          // workflow -> { situacao, execucoes } ou { erro }
 let pedidoOperacao = null;    // leitura do GitHub em andamento (uma por visita)
